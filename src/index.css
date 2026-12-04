@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-newton-charcoal text-newton-text;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+                                                               
+html, body, #root {
+  height: 100%;
+}
+
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.app-navigation {
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.timeline-today {
+  bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.responsive-dialog {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .app-shell { padding-bottom: 0; }
+  .app-navigation { height: auto; padding-bottom: 1rem; }
+  .timeline-today { bottom: 24px; }
+}
+
+                                                                         
+@media (max-width: 1023px) {
+  .calendar-section { flex: none; min-height: 0; overflow: visible; }
+  .calendar-grid {
+    height: auto;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none !important;
+  }
+  .calendar-day {
+    min-height: 112px;
+    border-right: 0;
+    border-bottom: 1px solid #3a3a3e;
+  }
+  .calendar-week { display: none; }
+}
+
+@media (max-width: 639px) {
+                                                 
+  input, textarea, select { font-size: 16px !important; }
+  .modal-backdrop {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+                                                             
+  .opacity-0 { opacity: 1; }
+  button { min-height: 32px; min-width: 32px; }
+}
+
+.horizon-scroll {
+  overflow-anchor: none;
+}
+
+.horizon-column {
+  width: var(--horizon-column-width, 280px);
+  min-width: var(--horizon-column-width, 280px);
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-task-block] .hour-block-actions { opacity: 1; }
+                                                       
+  [data-task-block] button { min-height: 20px; min-width: 20px; }
+}
+
+                                              
+.cloud-app .app-shell { height: 100%; }
